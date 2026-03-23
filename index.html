@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guia HTML y CSS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0d0d0f;
+      --surface: #17171a;
+      --surface2: #1e1e22;
+      --border: #2e2e35;
+      --accent: #c8f135;
+      --accent-dim: #9db82a;
+      --text: #f0f0ee;
+      --muted: #7a7a85;
+      --success-bg: #1a2e10;
+      --success-border: #4a8a20;
+      --success-text: #a8e060;
+      --danger-bg: #2e1010;
+      --danger-border: #8a3020;
+      --danger-text: #e07060;
+      --radius: 10px;
+      --mono: 'Space Mono', monospace;
+      --sans: 'DM Sans', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 40% at 80% 10%, rgba(200,241,53,0.06) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 50% at 10% 80%, rgba(200,241,53,0.04) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 620px;
+      padding: 2.5rem 2.5rem 2rem;
+      box-shadow: 0 0 60px rgba(0,0,0,0.5);
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.75rem;
+    }
+
+    .brand {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .score-badge {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 4px 12px;
+    }
+
+    .score-badge span {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Progress */
+    .progress-wrap {
+      height: 3px;
+      background: var(--border);
+      border-radius: 99px;
+      margin-bottom: 0.6rem;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 99px;
+      transition: width 0.4s ease;
+    }
+
+    .progress-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-family: var(--mono);
+      margin-bottom: 1.75rem;
+    }
+
+    /* Question */
+    .question {
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.65;
+      color: var(--text);
+      margin-bottom: 1.5rem;
+      min-height: 60px;
+    }
+
+    /* Options */
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 1.25rem;
+    }
+
+    .opt-btn {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 11px 16px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: border-color 0.15s, background 0.15s, transform 0.1s;
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 14px;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--accent-dim);
+      background: #23231f;
+      transform: translateX(2px);
+    }
+
+    .opt-btn:active:not(:disabled) { transform: scale(0.99); }
+
+    .opt-btn .letter {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      width: 20px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .opt-btn code {
+      font-family: var(--mono);
+      font-size: 13px;
+      background: rgba(255,255,255,0.05);
+      padding: 1px 6px;
+      border-radius: 4px;
+      color: var(--accent);
+    }
+
+    .opt-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+    .opt-btn.correct code { color: var(--success-text); background: rgba(100,200,60,0.1); }
+    .opt-btn.correct .letter { color: var(--success-text); }
+
+    .opt-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+    .opt-btn.wrong code { color: var(--danger-text); background: rgba(200,80,60,0.1); }
+    .opt-btn.wrong .letter { color: var(--danger-text); }
+
+    .opt-btn.reveal {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+      animation: glow-pulse 0.8s ease 0s 3;
+    }
+    .opt-btn.reveal code { color: var(--success-text); background: rgba(100,200,60,0.1); }
+    .opt-btn.reveal .letter { color: var(--success-text); }
+
+    @keyframes glow-pulse {
+      0%   { box-shadow: 0 0 0px rgba(100,200,60,0); border-color: var(--success-border); }
+      50%  { box-shadow: 0 0 16px rgba(100,200,60,0.55); border-color: #7acc40; }
+      100% { box-shadow: 0 0 0px rgba(100,200,60,0); border-color: var(--success-border); }
+    }
+
+    /* Feedback */
+    .feedback {
+      font-size: 13px;
+      padding: 10px 14px;
+      border-radius: var(--radius);
+      margin-bottom: 1rem;
+      display: none;
+      font-weight: 500;
+    }
+    .feedback.ok {
+      display: block;
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+    }
+    .feedback.fail {
+      display: block;
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    /* Next */
+    .next-btn {
+      display: none;
+      background: var(--accent);
+      color: #0d0d0f;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      border: none;
+      border-radius: var(--radius);
+      padding: 11px 22px;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .next-btn:hover { background: #d9ff50; }
+    .next-btn:active { transform: scale(0.98); }
+
+    /* Score screen */
+    .score-screen {
+      text-align: center;
+      padding: 1.5rem 0 0.5rem;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .big-score {
+      font-family: var(--mono);
+      font-size: 72px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+
+    .big-score small {
+      font-size: 28px;
+      color: var(--muted);
+    }
+
+    .score-pct {
+      font-size: 14px;
+      color: var(--muted);
+      font-family: var(--mono);
+      margin-bottom: 1rem;
+    }
+
+    .score-msg {
+      font-size: 16px;
+      color: var(--text);
+      line-height: 1.6;
+      margin-bottom: 1.75rem;
+      font-weight: 500;
+    }
+
+    .restart-btn {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-radius: var(--radius);
+      padding: 11px 28px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .restart-btn:hover {
+      background: var(--accent);
+      color: #0d0d0f;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .question-wrap { animation: fadeIn 0.3s ease; }
+
+    @media (max-width: 520px) {
+      .card { padding: 1.75rem 1.25rem 1.5rem; }
+      .big-score { font-size: 56px; }
+    }
+  </style>
+</head>
+<body>
+<div class="card">
+  <div class="header">
+    <div class="brand">// HTML &amp; CSS Quiz</div>
+    <div class="score-badge">correctas: <span id="score-disp">0</span></div>
+  </div>
+  <div id="app"></div>
+</div>
+
+<script>
+const letters = ['A','B','C','D'];
+
+const allQuestions = [
+  { q: "Sirve para indicar el tipo de documento que estamos creando.", opts: ["HTML","!TYPE","META","!DOCTYPE"], ans: "!DOCTYPE" },
+  { q: "Simplemente, especifica el título del documento.", opts: ["document","title","index","meta"], ans: "title" },
+  { q: "Esta etiqueta es empleada para incorporar estilos, imágenes o iconos desde archivos externos.", opts: ["link","figure","p","a"], ans: "link" },
+  { q: "La intención de esta etiqueta es proveer información introductoria (títulos, subtítulos, logos). Usado solo para el cuerpo o secciones específicas.", opts: ["title","head","body","header"], ans: "header" },
+  { q: "Fue creado para ofrecer ayuda para la navegación, como en menús principales o grandes bloques de enlaces.", opts: ["navigation","bar","nav","menu"], ans: "nav" },
+  { q: "Usualmente utilizado para construir bloques de contenidos que comparten una característica específica, como capítulos, noticias, artículos.", opts: ["aside","section","p","blocquote"], ans: "section" },
+  { q: "Este elemento representa contenido relacionado con el contenido principal, pero no es parte del mismo. Por ejemplo: citas, barras laterales, publicidad.", opts: ["nav","h1","lateral","aside"], ans: "aside" },
+  { q: "Esta etiqueta permite colocar un vínculo a un archivo o dirección web, puede ser asociado a una palabra.", opts: ["href","a","link","style"], ans: "a" },
+  { q: "Este elemento representa una porción independiente de contenido como imágenes, diagramas o videos, referenciadas desde el contenido principal.", opts: ["caption","figure","image","content"], ans: "figure" },
+  { q: "Este elemento resalta un texto que tiene relevancia en una situación particular o que ha sido mostrado en respuesta de la actividad del usuario.", opts: ["background","search","mark","color"], ans: "mark" },
+  { q: "Etiqueta que permite realizar un salto de línea.", opts: ["break","jump","line","br"], ans: "br" },
+  { q: "Etiqueta para colocar una fuente cursiva.", opts: ["b","p","strong","em"], ans: "em" },
+  { q: "Elemento que crea una barra para indicar el estado actual de un proceso, valorando una escala entre bajo, alto, y muy alto.", opts: ["progress","bar","meter","stars"], ans: "meter" },
+  { q: "Elemento para crear una caja donde se podrá introducir texto de diferentes formatos.", opts: ["input","box","value","format"], ans: "input" },
+  { q: "Etiqueta que permite crear una línea horizontal como separador de contenido.", opts: ["line","hr","horizontal","br"], ans: "hr" },
+  { q: "Etiqueta que permite crear una lista desordenada.", opts: ["ol","al","li","ul"], ans: "ul" },
+  { q: "Etiqueta que permite crear una lista ordenada.", opts: ["ol","ul","al","li"], ans: "ol" },
+  { q: "Etiqueta que permite indicar que un texto se trata de un párrafo.", opts: ["h","a","b","p"], ans: "p" },
+  { q: "Etiqueta que permite colocar una imagen.", opts: ["h","caption","head","img"], ans: "img" },
+  { q: "Etiqueta que crea una lista desplegable sin asociarla a un input.", opts: ["select","list","checklist","option"], ans: "select" },
+  { q: "Propiedad que permite asignar directamente a una etiqueta un estilo como atributo.", opts: ["style","css","script","sass"], ans: "style" },
+  { q: "Al abrir esta etiqueta podemos crear estilos embebidos dentro de un archivo HTML.", opts: ["embed","script","style","proper"], ans: "style" },
+  { q: "Ejemplo de un selector por etiqueta.", opts: ["p { }","p#{ }","#p{ }",".p{ }"], ans: "p { }" },
+  { q: "Ejemplo de un selector por id.", opts: [".p{ }","p.{ }","p#{ }","#p{ }"], ans: "#p{ }" },
+  { q: "Ejemplo de un selector por clase.", opts: ["#p{ }","p{ }",".p{ }","p.{ }"], ans: ".p{ }" },
+  { q: "Dentro de un selector referenciado por una pseudo clase, esta palabra clave permite seleccionar solo los impares.", opts: ["unpar","notpar","even","odd"], ans: "odd" },
+  { q: "Símbolo que indica que determinado selector se debe encontrar dentro de otro selector.", opts: ["+","#",".","  >"], ans: "  >" },
+  { q: "Selector universal, permite seleccionar todas las etiquetas sin importar su id o clase.", opts: [";","!","+","*"], ans: "*" },
+  { q: "Propiedad que aplica el tamaño horizontal dentro de una etiqueta.", opts: ["wild","heigth","bottom","width"], ans: "width" },
+  { q: "Propiedad que aplica el tamaño vertical dentro de una etiqueta.", opts: ["heigth","width","topv","top"], ans: "heigth" },
+  { q: "Propiedad que permite cambiar el color de fondo.", opts: ["back-color","background-color","color-background","color"], ans: "background-color" },
+  { q: "Propiedad que indica las características del borde.", opts: ["border-radius","line","out-line","border"], ans: "border" },
+  { q: "Propiedad que manipula los márgenes externos de una etiqueta.", opts: ["in","padding","out","margin"], ans: "margin" },
+  { q: "Propiedad que manipula los márgenes internos de una etiqueta.", opts: ["in","margin","padding","out"], ans: "padding" },
+  { q: "Propiedad que permite indicar las viñetas de un grupo de li.", opts: ["list-li","list","list-ul","list-style"], ans: "list-style" },
+  { q: "Reacción de evento cuando el cursor pasa por encima del elemento que indica el selector css.", opts: ["active","hover","focus","move"], ans: "hover" },
+  { q: "Propiedad que cambia el color de un texto.", opts: ["font","b-color","font-color","color"], ans: "color" },
+  { q: "Propiedad que permite indicar la forma en la que se muestran los elementos, sea horizontal o vertical.", opts: ["grid","inline","flex","display"], ans: "display" },
+  { q: "Propiedad que permite redondear los bordes.", opts: ["border-radius","round","border","border-round"], ans: "border-radius" },
+  { q: "Reacción de evento cuando el cursor da clic sobre el elemento que indica el selector css.", opts: ["focus","active","hover","press"], ans: "active" }
+];
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+let questions, idx, score, answered;
+
+function start() {
+  questions = shuffle(allQuestions);
+  idx = 0; score = 0; answered = false;
+  document.getElementById('score-disp').textContent = 0;
+  render();
+}
+
+function isCode(text) {
+  return /^[.#*+;>]|[{}()[\]]|^[a-z-]+$/.test(text.trim()) && !/\s{2,}/.test(text.trim()) && text.trim().length < 25;
+}
+
+function formatOpt(text) {
+  const t = text.trim();
+  if (isCode(t)) return `<code>${t}</code>`;
+  return t;
+}
+
+function render() {
+  const app = document.getElementById('app');
+  if (idx >= questions.length) {
+    const pct = Math.round((score / questions.length) * 100);
+    let msg = pct >= 90 ? "¡Excelente dominio del tema! Estás listo para el examen." :
+              pct >= 70 ? "¡Muy bien! Repasa los errores y estarás perfecto." :
+              pct >= 50 ? "Vas por buen camino. Un poco más de práctica y lo tienes." :
+              "Necesitas repasar más. ¡Vuelve a intentarlo, tú puedes!";
+    app.innerHTML = `<div class="score-screen">
+      <div class="big-score">${score}<small>/${questions.length}</small></div>
+      <div class="score-pct">${pct}% de respuestas correctas</div>
+      <div class="score-msg">${msg}</div>
+      <button class="restart-btn" onclick="start()">Reintentar quiz</button>
+    </div>`;
+    return;
+  }
+
+  const q = questions[idx];
+  const opts = shuffle(q.opts);
+  const pct = (idx / questions.length) * 100;
+  document.getElementById('score-disp').textContent = score;
+
+  app.innerHTML = `<div class="question-wrap">
+    <div class="progress-wrap"><div class="progress-fill" style="width:${pct}%"></div></div>
+    <div class="progress-label">${idx + 1} / ${questions.length}</div>
+    <div class="question">${q.q}</div>
+    <div class="options" id="opts">
+      ${opts.map((o, i) => `<button class="opt-btn" data-ans="${o === q.ans ? '1' : '0'}" onclick="pick(this,${o === q.ans})">
+        <span class="letter">${letters[i]}</span>${formatOpt(o)}
+      </button>`).join('')}
+    </div>
+    <div class="feedback" id="fb"></div>
+    <button class="next-btn" id="nxt" onclick="next()">${idx + 1 < questions.length ? 'Siguiente →' : 'Ver resultado'}</button>
+  </div>`;
+}
+
+function pick(btn, isCorrect) {
+  if (answered) return;
+  answered = true;
+  const btns = document.querySelectorAll('.opt-btn');
+  btns.forEach(b => b.disabled = true);
+  const fb = document.getElementById('fb');
+  const nxt = document.getElementById('nxt');
+  if (isCorrect) {
+    btn.classList.add('correct');
+    fb.textContent = '✓ ¡Correcto!';
+    fb.className = 'feedback ok';
+    score++;
+    document.getElementById('score-disp').textContent = score;
+  } else {
+    btn.classList.add('wrong');
+    let correctBtn = null;
+    btns.forEach(b => { if (b.dataset.ans === '1') correctBtn = b; });
+    if (correctBtn) {
+      correctBtn.classList.add('reveal');
+      const codeEl = correctBtn.querySelector('code');
+      const correctText = codeEl ? codeEl.textContent : correctBtn.textContent.replace(/^[A-D]\s*/, '').trim();
+      fb.innerHTML = '✗ Incorrecto. La respuesta correcta era: <strong>' + correctText + '</strong>';
+    } else {
+      fb.textContent = '✗ Incorrecto.';
+    }
+    fb.className = 'feedback fail';
+  }
+  nxt.style.display = 'inline-block';
+}
+
+function next() {
+  idx++; answered = false; render();
+}
+
+start();
+</script>
+</body>
+</html>
